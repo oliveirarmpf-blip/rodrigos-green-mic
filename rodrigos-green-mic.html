@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodrigo's Green Mic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d2340;
+  --ocean: #1a4a7a;
+  --mid: #2e6da4;
+  --sky: #5b9fd4;
+  --pale: #d4e9f7;
+  --fog: #eef5fb;
+  --sand: #f5f0e8;
+  --amber: #c8924a;
+  --text: #0d2340;
+  --muted: #4a6b8a;
+  --border: rgba(13,35,64,0.12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: #fff; line-height: 1.7; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border); padding: 0 2rem;
+}
+.nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); text-decoration: none; }
+.nav-brand span { color: var(--mid); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { text-decoration: none; font-size: 0.82rem; font-weight: 500; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--mid); }
+.lang-toggle { display: flex; gap: 4px; }
+.lang-btn { border: 1px solid var(--border); background: none; padding: 3px 8px; border-radius: 3px; cursor: pointer; font-size: 0.75rem; color: var(--muted); font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+.lang-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+.hero { background: var(--navy); color: white; padding: 6rem 2rem 5rem; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(46,109,164,0.35) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(91,159,212,0.12) 0%, transparent 50%); }
+.hero-inner { max-width: 1100px; margin: 0 auto; position: relative; display: grid; grid-template-columns: 1fr 360px; gap: 4rem; align-items: center; }
+.hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sky); margin-bottom: 1.2rem; font-weight: 500; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+.hero h1 em { color: var(--sky); font-style: italic; }
+.hero-sub { font-size: 1rem; color: rgba(255,255,255,0.68); max-width: 520px; line-height: 1.8; margin-bottom: 2.5rem; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hero-tag { background: rgba(91,159,212,0.12); border: 1px solid rgba(91,159,212,0.28); color: var(--sky); font-size: 0.73rem; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.04em; font-weight: 500; }
+
+.about-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 2rem; }
+.about-photo-sm { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid rgba(91,159,212,0.5); margin-bottom: 1.2rem; display: block; }
+.about-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.2rem; }
+.about-card .role { font-size: 0.75rem; color: var(--sky); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; margin-bottom: 1rem; }
+.about-card p { font-size: 0.86rem; color: rgba(255,255,255,0.62); line-height: 1.7; }
+
+section { padding: 5rem 2rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); font-weight: 500; margin-bottom: 0.5rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.2; color: var(--navy); margin-bottom: 0.8rem; }
+.section-desc { color: var(--muted); max-width: 580px; margin-bottom: 3rem; font-size: 0.93rem; }
+.divider { width: 38px; height: 2px; background: var(--mid); margin-bottom: 3rem; }
+
+.articles { background: var(--fog); }
+.articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+.article-card { background: white; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
+.article-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(13,35,64,0.1); }
+.article-thumb { height: 150px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.article-thumb-sdg { background: linear-gradient(135deg, #1a4a7a 0%, #0d2340 100%); }
+.article-thumb-prism { background: linear-gradient(135deg, #2e6da4 0%, #1a4a7a 100%); }
+.article-thumb-p5 { background: linear-gradient(135deg, #5b9fd4 0%, #2e6da4 100%); }
+.article-thumb-icon { font-size: 3rem; opacity: 0.18; }
+.article-tag-overlay { position: absolute; bottom: 1rem; left: 1rem; background: rgba(0,0,0,0.38); color: rgba(255,255,255,0.9); font-size: 0.68rem; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+.article-body { padding: 1.4rem 1.5rem 1.6rem; }
+.article-meta { font-size: 0.73rem; color: var(--muted); margin-bottom: 0.5rem; letter-spacing: 0.03em; }
+.article-body h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.35; margin-bottom: 0.6rem; color: var(--navy); }
+.article-body p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+.read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 1rem; font-size: 0.78rem; font-weight: 500; color: var(--mid); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.read-more:hover { border-color: var(--mid); }
+
+.podcast { background: var(--navy); color: white; }
+.podcast .section-title { color: white; }
+.podcast .section-desc { color: rgba(255,255,255,0.6); }
+.podcast .divider { background: var(--sky); }
+.podcast-featured { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-bottom: 2rem; }
+.ep-number { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sky); font-weight: 500; margin-bottom: 0.8rem; }
+.ep-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1.25; margin-bottom: 1rem; }
+.ep-desc { font-size: 0.88rem; color: rgba(255,255,255,0.62); line-height: 1.75; margin-bottom: 1.5rem; }
+.ep-meta { display: flex; gap: 1.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.42); }
+.audio-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 2rem; }
+.audio-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sky); margin-bottom: 1rem; font-weight: 500; }
+audio { width: 100%; opacity: 0.85; }
+.audio-note { font-size: 0.76rem; color: rgba(255,255,255,0.33); margin-top: 1rem; line-height: 1.5; font-style: italic; }
+.show-bar { display: flex; align-items: center; gap: 1.5rem; padding: 1.4rem 2rem; background: rgba(255,255,255,0.04); border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); }
+.show-icon { width: 60px; height: 60px; background: var(--ocean); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.7rem; }
+.show-info h4 { font-family: 'Playfair Display', serif; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.show-info p { font-size: 0.78rem; color: rgba(255,255,255,0.46); }
+.sub-links { margin-left: auto; display: flex; gap: 0.5rem; }
+.sub-btn { border: 1px solid rgba(255,255,255,0.18); background: none; color: rgba(255,255,255,0.65); padding: 6px 14px; border-radius: 5px; font-size: 0.73rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; font-weight: 500; }
+.sub-btn:hover { background: rgba(255,255,255,0.08); color: white; }
+
+.about { background: var(--sand); }
+.about-grid { display: grid; grid-template-columns: 260px 1fr; gap: 4rem; align-items: start; }
+.about-photo-full { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); object-fit: cover; object-position: center top; aspect-ratio: 3/4; }
+.about-content h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.25rem; color: var(--navy); letter-spacing: -0.02em; }
+.about-role { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); font-weight: 500; margin-bottom: 1.5rem; }
+.about-bio p { color: var(--muted); font-size: 0.93rem; line-height: 1.8; margin-bottom: 1rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.tag { background: white; border: 1px solid var(--border); color: var(--ocean); font-size: 0.77rem; padding: 5px 14px; border-radius: 20px; font-weight: 500; }
+.social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.social-link { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: white; color: var(--ocean); padding: 7px 16px; border-radius: 6px; font-size: 0.78rem; font-weight: 500; text-decoration: none; transition: all 0.2s; }
+.social-link:hover { background: var(--ocean); color: white; border-color: var(--ocean); }
+
+.newsletter { background: var(--fog); }
+.nl-box { background: var(--navy); border-radius: 16px; padding: 4rem; text-align: center; color: white; position: relative; overflow: hidden; }
+.nl-box::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(46,109,164,0.4) 0%, transparent 60%); }
+.nl-box > * { position: relative; }
+.nl-box h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.7rem; letter-spacing: -0.02em; }
+.nl-box p { color: rgba(255,255,255,0.58); font-size: 0.93rem; margin-bottom: 2rem; max-width: 440px; margin-left: auto; margin-right: auto; }
+.nl-form { display: flex; max-width: 420px; margin: 0 auto; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); }
+.nl-form input { flex: 1; background: rgba(255,255,255,0.08); border: none; padding: 0.8rem 1.2rem; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none; }
+.nl-form input::placeholder { color: rgba(255,255,255,0.32); }
+.nl-form button { background: var(--mid); border: none; color: white; padding: 0.8rem 1.4rem; font-family: 'DM Sans', sans-serif; font-size: 0.84rem; font-weight: 500; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+.nl-form button:hover { background: var(--sky); }
+.nl-note { font-size: 0.73rem; color: rgba(255,255,255,0.28); margin-top: 0.7rem; }
+
+footer { background: var(--navy); color: rgba(255,255,255,0.46); padding: 2.2rem 2rem; font-size: 0.8rem; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; color: white; text-decoration: none; }
+.footer-brand span { color: var(--sky); }
+
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .podcast-featured { grid-template-columns: 1fr; gap: 2rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .about-photo-full { max-width: 220px; }
+  .nl-box { padding: 2.5rem 1.5rem; }
+  .nl-form { flex-direction: column; }
+  .nav-links { display: none; }
+  .footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .sub-links { margin-left: 0; margin-top: 0.75rem; }
+  .show-bar { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Rodrigo's <span>Green Mic</span></a>
+    <ul class="nav-links">
+      <li><a href="#articles">Articles</a></li>
+      <li><a href="#podcast">Podcast</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('pt')">PT</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow" data-en="Sustainable Project Management" data-pt="Gestão de Projetos Sustentável">Sustainable Project Management</div>
+      <h1 data-en="The <em>green</em> side of every project" data-pt="O lado <em>verde</em> de cada projeto">The <em>green</em> side of every project</h1>
+      <p class="hero-sub" data-en="Demystifying sustainable project management — SDGs, PRISM, GPM, P5 Impact Analysis, and why the bluest planet in the solar system needs the greenest projects." data-pt="A desmistificar a gestão de projetos sustentável — ODS, PRISM, GPM, Análise de Impacto P5, e porquê o planeta mais azul do sistema solar precisa dos projetos mais verdes.">Demystifying sustainable project management — SDGs, PRISM, GPM, P5 Impact Analysis, and why the bluest planet in the solar system needs the greenest projects.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">SDGs</span>
+        <span class="hero-tag">GPM / PRISM</span>
+        <span class="hero-tag">P5 Impact Analysis</span>
+        <span class="hero-tag">Blue Economy</span>
+        <span class="hero-tag">Project Management</span>
+      </div>
+    </div>
+    <div class="about-card">
+      <img src="rodrigo-photo.jpg" alt="Rodrigo Oliveira" class="about-photo-sm">
+      <h3>Rodrigo Oliveira</h3>
+      <div class="role" data-en="Senior PM · Environmental Engineer" data-pt="Senior PM · Engenheiro Ambiental">Senior PM · Environmental Engineer</div>
+      <p data-en="Fórum Oceano / Portugal Blue Digital Hub, Lisbon. PMP-certified. Ocean innovation, international cooperation, sustainable development." data-pt="Fórum Oceano / Portugal Blue Digital Hub, Lisboa. Certificado PMP. Inovação oceânica, cooperação internacional, desenvolvimento sustentável.">Fórum Oceano / Portugal Blue Digital Hub, Lisbon. PMP-certified. Ocean innovation, international cooperation, sustainable development.</p>
+    </div>
+  </div>
+</section>
+
+<section class="articles" id="articles">
+  <div class="section-inner">
+    <div class="section-label" data-en="Written Content" data-pt="Conteúdo Escrito">Written Content</div>
+    <h2 class="section-title" data-en="Articles & Insights" data-pt="Artigos & Perspetivas">Articles & Insights</h2>
+    <p class="section-desc" data-en="Accessible takes on the frameworks, tools, and ideas that make projects genuinely sustainable — not just on paper." data-pt="Perspetivas acessíveis sobre as frameworks, ferramentas e ideias que tornam os projetos genuinamente sustentáveis — não apenas no papel.">Accessible takes on the frameworks, tools, and ideas that make projects genuinely sustainable — not just on paper.</p>
+    <div class="divider"></div>
+    <div class="articles-grid">
+      <div class="article-card">
+        <div class="article-thumb article-thumb-sdg">
+          <div class="article-thumb-icon">🌍</div>
+          <span class="article-tag-overlay">SDGs</span>
+        </div>
+        <div class="article-body">
+          <div class="article-meta" data-en="Coming soon" data-pt="Em breve">Coming soon</div>
+          <h3 data-en="SDGs in Practice: Beyond the 17 Colourful Icons" data-pt="ODS na Prática: Para Além dos 17 Ícones Coloridos">SDGs in Practice: Beyond the 17 Colourful Icons</h3>
+          <p data-en="Most PMs know the icons. Far fewer know how to embed SDG logic into daily project decisions. Here's where to start." data-pt="A maioria dos GPs conhece os ícones. Muito menos sabem como integrar a lógica dos ODS nas decisões diárias. Por onde começar.">Most PMs know the icons. Far fewer know how to embed SDG logic into daily project decisions. Here's where to start.</p>
+          <a href="#" class="read-more" data-en="Read more →" data-pt="Ler mais →">Read more →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-thumb article-thumb-prism">
+          <div class="article-thumb-icon">🔷</div>
+          <span class="article-tag-overlay">GPM / PRISM</span>
+        </div>
+        <div class="article-body">
+          <div class="article-meta" data-en="Coming soon" data-pt="Em breve">Coming soon</div>
+          <h3 data-en="What PRISM Actually Is (And Why It's Not Just Another Framework)" data-pt="O Que É Realmente o PRISM (E Porque Não É Mais Uma Framework)">What PRISM Actually Is (And Why It's Not Just Another Framework)</h3>
+          <p data-en="GPM's PRISM standard puts sustainability at the core of project delivery. A plain-language breakdown." data-pt="O standard PRISM do GPM coloca a sustentabilidade no centro da entrega de projetos. Uma explicação clara.">GPM's PRISM standard puts sustainability at the core of project delivery. A plain-language breakdown.</p>
+          <a href="#" class="read-more" data-en="Read more →" data-pt="Ler mais →">Read more →</a>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-thumb article-thumb-p5">
+          <div class="article-thumb-icon">⚖️</div>
+          <span class="article-tag-overlay">P5 Impact</span>
+        </div>
+        <div class="article-body">
+          <div class="article-meta" data-en="Coming soon" data-pt="Em breve">Coming soon</div>
+          <h3 data-en="Running a P5 Impact Analysis: A Step-by-Step Walkthrough" data-pt="Conduzir uma Análise de Impacto P5: Um Guia Passo a Passo">Running a P5 Impact Analysis: A Step-by-Step Walkthrough</h3>
+          <p data-en="People, Planet, Prosperity, Process, Product — the five Ps of sustainable project impact, and how to actually assess them." data-pt="Pessoas, Planeta, Prosperidade, Processo, Produto — os cinco P's e como avaliá-los na prática.">People, Planet, Prosperity, Process, Product — the five Ps of sustainable project impact, and how to actually assess them.</p>
+          <a href="#" class="read-more" data-en="Read more →" data-pt="Ler mais →">Read more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="podcast" id="podcast">
+  <div class="section-inner">
+    <div class="section-label" data-en="Audio Series" data-pt="Série de Áudio">Audio Series</div>
+    <h2 class="section-title">Another Sustainable Podcast</h2>
+    <p class="section-desc" data-en="Brought to you by Rodrigo Oliveira. Real conversations about making project management genuinely sustainable — without the jargon." data-pt="Apresentado por Rodrigo Oliveira. Conversas reais sobre tornar a gestão de projetos genuinamente sustentável — sem o jargão corporativo.">Brought to you by Rodrigo Oliveira. Real conversations about making project management genuinely sustainable — without the jargon.</p>
+    <div class="divider"></div>
+    <div class="podcast-featured">
+      <div>
+        <div class="ep-number" data-en="Episode 01 · Pilot" data-pt="Episódio 01 · Piloto">Episode 01 · Pilot</div>
+        <h3 class="ep-title" id="ep-title">Loading...</h3>
+        <p class="ep-desc" id="ep-desc">Loading...</p>
+        <div class="ep-meta">
+          <span>🎙 Rodrigo Oliveira</span>
+          <span id="ep-lang">🌐 PT</span>
+        </div>
+      </div>
+      <div class="audio-box">
+        <div class="audio-label" data-en="Listen now" data-pt="Ouvir agora">Listen now</div>
+        <audio id="podcast-audio" controls>
+          <source src="Rodrigo_s_Green_Mic.mp3" type="audio/mpeg">
+          <p data-en="Your browser doesn't support audio." data-pt="O seu browser não suporta áudio.">Your browser doesn't support audio.</p>
+        </audio>
+        <p class="audio-note" data-en="This episode is in Portuguese. An English version will follow." data-pt="Este episódio está em português. Uma versão em inglês seguirá em breve.">This episode is in Portuguese. An English version will follow.</p>
+      </div>
+    </div>
+    <div class="show-bar">
+      <div class="show-icon">🎙</div>
+      <div class="show-info">
+        <h4>Another Sustainable Podcast</h4>
+        <p data-en="By Rodrigo Oliveira · New episodes coming soon" data-pt="Por Rodrigo Oliveira · Novos episódios em breve">By Rodrigo Oliveira · New episodes coming soon</p>
+      </div>
+      <div class="sub-links">
+        <button class="sub-btn">Spotify</button>
+        <button class="sub-btn">Apple</button>
+        <button class="sub-btn">RSS</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label" data-en="The Host" data-pt="O Apresentador">The Host</div>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div>
+        <img src="rodrigo-photo.jpg" alt="Rodrigo Oliveira" class="about-photo-full">
+      </div>
+      <div class="about-content">
+        <h2>Rodrigo Oliveira</h2>
+        <div class="about-role" data-en="PMP · Senior Project Manager · Environmental Engineer" data-pt="PMP · Senior Project Manager · Engenheiro Ambiental">PMP · Senior Project Manager · Environmental Engineer</div>
+        <div class="about-bio">
+          <p data-en="I'm a PMP-certified Senior Project Manager and Environmental Engineer at Fórum Oceano / Portugal Blue Digital Hub in Lisbon — a non-profit focused on blue economy innovation, maritime technology, and international institutional cooperation." data-pt="Sou um Senior Project Manager certificado PMP e Engenheiro Ambiental no Fórum Oceano / Portugal Blue Digital Hub em Lisboa — uma organização sem fins lucrativos focada em inovação na economia azul, tecnologia marítima e cooperação institucional internacional.">I'm a PMP-certified Senior Project Manager and Environmental Engineer at Fórum Oceano / Portugal Blue Digital Hub in Lisbon — a non-profit focused on blue economy innovation, maritime technology, and international institutional cooperation.</p>
+          <p data-en="I work at the crossroads of ocean science, international development, and sustainable project delivery — coordinating projects with UNESCO, UNOSSC, the Portuguese Navy, and partners across Africa, Latin America, and Europe." data-pt="Trabalho na interseção da ciência oceânica, desenvolvimento internacional e entrega sustentável de projetos — coordenando projetos com a UNESCO, UNOSSC, a Marinha Portuguesa e parceiros em África, América Latina e Europa.">I work at the crossroads of ocean science, international development, and sustainable project delivery — coordinating projects with UNESCO, UNOSSC, the Portuguese Navy, and partners across Africa, Latin America, and Europe.</p>
+          <p data-en="Rodrigo's Green Mic is where I make sustainable PM accessible — cutting through frameworks and jargon to find what actually works. Because this planet isn't green. It's blue. And it needs both." data-pt="O Rodrigo's Green Mic é onde torno a gestão de projetos sustentável acessível — cortando pelas frameworks e jargão para encontrar o que realmente funciona. Porque este planeta não é verde. É azul. E precisa de ambos.">Rodrigo's Green Mic is where I make sustainable PM accessible — cutting through frameworks and jargon to find what actually works. Because this planet isn't green. It's blue. And it needs both.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Blue Economy</span>
+          <span class="tag">SDGs</span>
+          <span class="tag">GPM / PRISM</span>
+          <span class="tag">P5 Impact Analysis</span>
+          <span class="tag">South-South Cooperation</span>
+          <span class="tag">Maritime Innovation</span>
+        </div>
+        <div class="social-links">
+          <a href="https://linkedin.com/in/rodrigooliveira-lx" target="_blank" class="social-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="#" class="social-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span data-en="Contact" data-pt="Contacto">Contact</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <div class="section-inner">
+    <div class="nl-box">
+      <h2 data-en="Stay in the loop" data-pt="Fique a par">Stay in the loop</h2>
+      <p data-en="New articles, podcast episodes, and sustainable PM resources — straight to your inbox. No noise." data-pt="Novos artigos, episódios de podcast e recursos de PM sustentável — diretamente para a sua caixa de entrada. Sem ruído.">New articles, podcast episodes, and sustainable PM resources — straight to your inbox. No noise.</p>
+      <div class="nl-form">
+        <input type="email" placeholder="your@email.com">
+        <button data-en="Subscribe" data-pt="Subscrever">Subscribe</button>
+      </div>
+      <p class="nl-note" data-en="No spam. Unsubscribe anytime." data-pt="Sem spam. Cancele a qualquer momento.">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-brand">Rodrigo's <span>Green Mic</span></a>
+    <span data-en="© 2025 Rodrigo Oliveira · Lisbon, Portugal" data-pt="© 2025 Rodrigo Oliveira · Lisboa, Portugal">© 2025 Rodrigo Oliveira · Lisbon, Portugal</span>
+  </div>
+</footer>
+
+<script>
+const tr = {
+  en: {
+    epTitle: "Pilot Episode: Why Sustainability Needs to Go Native in Project Management",
+    epDesc: "In the first episode of Another Sustainable Podcast, Rodrigo unpacks why ticking sustainability boxes is no longer enough — and what it truly means to embed environmental and social thinking into how we plan, execute, and close projects."
+  },
+  pt: {
+    epTitle: "Episódio Piloto: Por Que a Sustentabilidade Tem de Ser Nativa na Gestão de Projetos",
+    epDesc: "No primeiro episódio do Another Sustainable Podcast, Rodrigo explica por que marcar caixas de sustentabilidade já não é suficiente — e o que significa realmente incorporar o pensamento ambiental e social na forma como planeamos, executamos e encerramos projetos."
+  }
+};
+
+function setLang(lang) {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val) el.innerHTML = val;
+  });
+  document.getElementById('ep-title').textContent = tr[lang].epTitle;
+  document.getElementById('ep-desc').textContent = tr[lang].epDesc;
+  document.getElementById('ep-lang').textContent = '🌐 ' + (lang === 'pt' ? 'PT' : 'PT → EN soon');
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Init
+document.getElementById('ep-title').textContent = tr.en.epTitle;
+document.getElementById('ep-desc').textContent = tr.en.epDesc;
+</script>
+</body>
+</html>
